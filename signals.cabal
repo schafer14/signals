@@ -1,0 +1,174 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.38.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           signals
+version:        0.1.0.0
+description:    Please see the README on GitHub at <https://github.com/githubuser/signals#readme>
+homepage:       https://github.com/githubuser/signals#readme
+bug-reports:    https://github.com/githubuser/signals/issues
+author:         Author name here
+maintainer:     example@example.com
+copyright:      2025 Author name here
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+    CHANGELOG.md
+
+source-repository head
+  type: git
+  location: https://github.com/githubuser/signals
+
+library
+  exposed-modules:
+      Lib
+      Plot
+      Signal.Battery
+      Signal.Battery.Arbitrage
+      Signal.Battery.Arbitrage.Visualisation
+      Signal.Battery.Control
+      Signal.Battery.Physics
+      Signal.EV.Physics
+      Signal.Load
+      Signal.Solar
+      Signal.SpotPrice
+      Signal.SpotPrice.Visualisation
+  other-modules:
+      Paths_signals
+  autogen-modules:
+      Paths_signals
+  hs-source-dirs:
+      src
+  default-extensions:
+      OverloadedRecordDot
+      OverloadedStrings
+      DataKinds
+      GADTs
+      ExistentialQuantification
+      TypeOperators
+      DeriveAnyClass
+      NoImplicitPrelude
+      TypeFamilies
+      TemplateHaskell
+      KindSignatures
+      ScopedTypeVariables
+      TypeApplications
+      DeriveDataTypeable
+      RecordWildCards
+      NumericUnderscores
+      DeriveGeneric
+      GeneralizedNewtypeDeriving
+      DerivingStrategies
+      MultiParamTypeClasses
+      FunctionalDependencies
+      RecursiveDo
+      TupleSections
+      Arrows
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      Yampa
+    , base >=4.7 && <5
+    , raw-strings-qq
+    , rio
+  default-language: Haskell2010
+
+executable signals-exe
+  main-is: Main.hs
+  other-modules:
+      Paths_signals
+  autogen-modules:
+      Paths_signals
+  hs-source-dirs:
+      app
+  default-extensions:
+      OverloadedRecordDot
+      OverloadedStrings
+      DataKinds
+      GADTs
+      ExistentialQuantification
+      TypeOperators
+      DeriveAnyClass
+      NoImplicitPrelude
+      TypeFamilies
+      TemplateHaskell
+      KindSignatures
+      ScopedTypeVariables
+      TypeApplications
+      DeriveDataTypeable
+      RecordWildCards
+      NumericUnderscores
+      DeriveGeneric
+      GeneralizedNewtypeDeriving
+      DerivingStrategies
+      MultiParamTypeClasses
+      FunctionalDependencies
+      RecursiveDo
+      TupleSections
+      Arrows
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      Yampa
+    , base >=4.7 && <5
+    , raw-strings-qq
+    , rio
+    , signals
+  default-language: Haskell2010
+
+test-suite signals-test
+  type: exitcode-stdio-1.0
+  main-is: Driver.hs
+  other-modules:
+      Signal.Battery.ControlSpec
+      Signal.Battery.PhysicsSpec
+      Signal.BatterySpec
+      Signal.SolarSpec
+      Signal.SpotPriceSpec
+      SignalTest
+      Paths_signals
+  autogen-modules:
+      Paths_signals
+  hs-source-dirs:
+      test
+  default-extensions:
+      OverloadedRecordDot
+      OverloadedStrings
+      DataKinds
+      GADTs
+      ExistentialQuantification
+      TypeOperators
+      DeriveAnyClass
+      NoImplicitPrelude
+      TypeFamilies
+      TemplateHaskell
+      KindSignatures
+      ScopedTypeVariables
+      TypeApplications
+      DeriveDataTypeable
+      RecordWildCards
+      NumericUnderscores
+      DeriveGeneric
+      GeneralizedNewtypeDeriving
+      DerivingStrategies
+      MultiParamTypeClasses
+      FunctionalDependencies
+      RecursiveDo
+      TupleSections
+      Arrows
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      Yampa
+    , base >=4.7 && <5
+    , hedgehog
+    , hspec
+    , raw-strings-qq
+    , rio
+    , signals
+    , tasty
+    , tasty-discover
+    , tasty-hedgehog
+    , tasty-hspec
+  default-language: Haskell2010
